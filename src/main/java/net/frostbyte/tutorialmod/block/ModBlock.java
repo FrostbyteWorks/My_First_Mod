@@ -55,11 +55,18 @@ public class ModBlock {
             AbstractBlock.Settings.create().strength(1f).sounds(BlockSoundGroup.GRASS),
             true
     );
+    public static final Block CHEESE_WHEEL = register(
+            "cheese_wheel",
+            Block::new,
+            AbstractBlock.Settings.create().strength(1f).sounds(BlockSoundGroup.CROP),
+            true
+    );
 
     public static void initialize() {
         LOGGER.info("Registering Mod blocks for " + MOD_ID);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register((itemGroup) -> {
             itemGroup.add(ModBlock.CONDENSED_DIRT.asItem());
+            itemGroup.add(ModBlock.CHEESE_WHEEL.asItem());
         });
         }
 }
